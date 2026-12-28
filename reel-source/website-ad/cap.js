@@ -1,0 +1,2 @@
+const[,,m,a,b]=process.argv,fs=require('fs');(async()=>{const{p,end}=await require('./srv')('ad.html');const c=async(t,f)=>{await p.evaluate(t=>seek(t),t);await p.screenshot({path:f,type:'jpeg',quality:95})};
+if(m=='test'){fs.mkdirSync('ct',{recursive:true});for(const t of a.split(','))await c(+t,`ct/${t}.jpg`)}else{fs.mkdirSync('out',{recursive:true});for(let i=+a;i<690;i+=+b)await c(i/30,`out/${String(i).padStart(4,'0')}.jpg`)}await end()})()

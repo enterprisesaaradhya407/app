@@ -1,0 +1,1 @@
+(async()=>{const{p,end}=await require('./srv')('obj.html',1);for(const[f,n,a]of[['donut','donut'],['cupcake','cupcake'],['cake','cake'],['tooth','tooth'],['s1','saree',0xb3123f],['s2','saree',0x0d6b5c],['s3','saree',0x2b3fa0]]){const d=await p.evaluate(([n,a])=>shot(n,a),[n,a]);require('fs').writeFileSync(f+'.png',Buffer.from(d.split(',')[1],'base64'))}await end()})()
