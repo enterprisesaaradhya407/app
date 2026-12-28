@@ -1,0 +1,6 @@
+
+const k=+process.argv[2],fs=require('fs');const w=(f,d)=>fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));(async()=>{for(const d of['seq','ft'])fs.mkdirSync(d,{recursive:true});const only=process.argv[3];
+if(only!='foot'){const{p,end}=await require('./srv')('obj.html',1);const D=Math.PI/180,J=[];for(const n of(process.argv[4]||'lens,play,reel,scis,cloud,pin').split(','))J.push([n,n,0,0]);if(!process.argv[4])for(let i=0;i<41;i++)J.push(['seq/cam'+i,'cam',0,(i-20)*1.6*D]);if(!process.argv[4])for(let i=0;i<=16;i++)J.push(['seq/clap'+i,'clap',i/16*.62,0]);
+for(let i=k;i<J.length;i+=4){const[f,n,a,r]=J[i];w(f+'.png',await p.evaluate(([n,a,r])=>shot(n,a,r),[n,a,r]))}await end()}
+if(only!='obj'){const{p,end}=await require('./srv')('scene.html',1);const st=only=='foot'?+(process.argv[4]||1):1;const J=[];for(const q of['b','w','o'])for(let i=0;i<120;i+=st)J.push([q,i]);for(let i=k;i<J.length;i+=4){const[q,n]=J[i];w('ft/'+q+n+'.jpg',await p.evaluate(([q,n])=>foot(q,n),[q,n]))}
+for(let i=k*st;i<120;i+=4*st)w('seq/dr'+i+'.png',await p.evaluate(i=>drone2(i),i));await end()}})()
