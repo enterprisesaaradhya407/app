@@ -71,6 +71,13 @@ for a in(5.68,9.68,14.48):put(pluck(88,.6),a,.13,0,.8);put(pluck(95,.6),a+.09,.1
 put(whoosh(.8,.5),14.85,.3)
 for i in range(3):put(pop(74+i*5),15.15+i*.18,.25,-.4+.4*i,.4)
 put(whoosh(.7,.7),18.6,.32)
+for a0 in(4.55,8.55,12.55):
+    put(whoosh(.45,.7),a0-.25,.22,0,.3);put(boom()[:int(.5*sr)]*np.linspace(1,0,int(.5*sr)),a0,.16)
+for a0 in(3.02,5.66,9.66,13.24,13.88,14.46,19.36):
+    for j in range(7):put(pluck(84+[0,4,7,12,16,19,24][j]%24,.35),a0+j*.028,.05,(j%3-1)*.6,.9)
+for a0 in(13.2,13.84):put(whoosh(.3,.4),a0,.22,-.3)
+put(whoosh(1.6,.5),15.8,.16,0,.4)
+for j in range(5):put(pop(70+j*3),19.2+j*.09,.2,(j%3-1)*.5,.4)
 n=int(1.8*sr);tt=np.arange(n)/sr;ir=filt(rng.normal(size=n)*exp(-3.4*tt),250,6000);ir2=filt(rng.normal(size=n)*exp(-3.4*tt),250,6000)
 def cv(a,b):m=2**21;return np.fft.irfft(np.fft.rfft(a,m)*np.fft.rfft(b,m),m)[:N]
 k=.35/np.sqrt((ir**2).sum());L+=cv(rev,ir)*k;R+=cv(rev,ir2)*k
