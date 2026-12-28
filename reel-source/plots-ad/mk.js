@@ -1,0 +1,2 @@
+const k=+process.argv[2],st=+(process.argv[3]||1),fs=require('fs');(async()=>{fs.mkdirSync('seq',{recursive:true});const{p,end}=await require('./srv')('m.html',1);const w=async(f,n,i)=>fs.writeFileSync(f,Buffer.from((await p.evaluate(([n,i])=>shot(n,i),[n,i])).split(',')[1],'base64'));
+const O=['key','tree','palm','sofa','lamp','home'];for(let i=k;i<O.length;i+=4)await w(O[i]+'.png',O[i],0);for(const n of['plot','house','flat'])for(let i=k*st;i<120;i+=4*st)await w(`seq/${n}${i}.png`,n,i);await end()})()
