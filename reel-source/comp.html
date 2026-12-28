@@ -16,8 +16,9 @@
 <div id=hud class="a full"><div class=ct style="left:60px;top:120px;border-right:0;border-bottom:0"></div><div class=ct style="right:60px;top:120px;border-left:0;border-bottom:0"></div><div class=ct style="left:60px;bottom:120px;border-right:0;border-top:0"></div><div class=ct style="right:60px;bottom:120px;border-left:0;border-top:0"></div>
 <div class=a style="left:0;right:0;top:128px;text-align:center;font-size:44px;font-weight:700;letter-spacing:2px"><span id=dot style="display:inline-block;width:26px;height:26px;border-radius:50%;background:#ff3b3b;margin-right:14px"></span>REC <span id=tc style="display:inline-block;width:150px;text-align:left;font-variant-numeric:tabular-nums"></span></div></div>
 <div id=texts></div>
-<div id=strip class=a style="left:70px;width:940px;top:1440px;height:200px;background:#0b1f4d;border-radius:24px;box-shadow:0 30px 60px rgba(11,31,77,.35)"></div>
+<div id=strip class=a style="left:70px;width:940px;top:1282px;height:200px;background:#0b1f4d;border-radius:24px;box-shadow:0 30px 60px rgba(11,31,77,.35)"></div>
 <img id=drone class=a style="width:900px;transform-origin:50% 50%">
+<div id=pill class=a style="left:150px;width:780px;top:1512px;height:92px;border-radius:46px;background:#0b1f4d;border:4px solid #f3bd55;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 14px 34px rgba(4,10,34,.4)"><span style="font:600 38px B">Call or WhatsApp</span><span class=g style="font-size:62px;font-variant-numeric:tabular-nums">9158381379</span></div>
 <div id=iris class="a full"></div>
 <div id=cta class="a full" style="background:#0b1f4d;overflow:hidden"></div>
 <script>
@@ -27,14 +28,14 @@ const poly=(p,c)=>`<polygon points="${p}" fill="${c}"/>`;
 $('diag').innerHTML=`<svg width=1080 height=1920>${poly('0,0 250,0 0,300','#d9a441')}${poly('0,0 225,0 0,270','#0b1f4d')}${poly('1080,1920 1080,1520 740,1920','#d9a441')}${poly('1080,1920 1080,1555 770,1920','#0b1f4d')}</svg>`;
 const words=(s,g)=>s.split(' ').map(w=>`<span class=w><i class="${g?'g':''}">${w}</i></span>`).join('');
 const TX=[ // in,out,top,size,lines,sub,color
- [-1,2.05,235,172,[['Your'],['special day,'],['shot like',1],['a film',1]],null],
+ [-1,2.05,235,172,[['We shoot'],['reels for'],['your',1],['special day',1]],null],
  [3.15,5.6,235,212,[['Birthdays',1]],'The wish, the cake, the madness'],
  [6.25,8.6,235,212,[['Weddings',1]],'From haldi to vidaai'],
  [9.25,11.6,235,212,[['Openings',1]],'Ribbon cut to first customer'],
  [12.5,14.95,215,176,[['Every'],['special day',1]],null],
- [15.35,16.95,235,176,[['Reel'],['videography',1]],null,1],
- [17.0,18.95,235,176,[['Pro'],['editing',1]],null,1],
- [19.0,20.95,235,176,[['Drone'],['shots',1]],null,1]].map(a=>{const d=document.createElement('div');d.className='t';d.style.top=a[2]+'px';d.style.fontSize=a[3]+'px';if(a[6])d.style.color='#0b1f4d';else d.style.textShadow='0 6px 30px rgba(4,10,34,.55)';
+ [15.35,16.95,200,176,[['Reel'],['videography',1]],null,1],
+ [17.0,18.95,200,176,[['Pro'],['editing',1]],null,1],
+ [19.0,20.95,200,176,[['Drone'],['shots',1]],null,1]].map(a=>{const d=document.createElement('div');d.className='t';d.style.top=a[2]+'px';d.style.fontSize=a[3]+'px';if(a[6])d.style.color='#0b1f4d';else d.style.textShadow='0 6px 30px rgba(4,10,34,.55)';
  d.innerHTML=a[4].map(l=>`<div>${words(l[0],l[1])}</div>`).join('')+(a[5]?`<div class="sub" style="margin-top:14px">${a[5]}</div>`:'');if(a[6])d.querySelectorAll('.g').forEach(e=>e.style.color='#b57d1e');$('texts').append(d);return{a,d,w:[...d.querySelectorAll('.w>i')],s:d.querySelector('.sub')}});
 const F=n=>`f3d/${String(cl(Math.round(n),0,479)).padStart(4,'0')}.jpg`;
 // editing strip
@@ -51,7 +52,7 @@ $('cta').innerHTML=`<svg class=a width=1080 height=1920>${poly('0,0 330,0 0,400'
 <div class="a c sub" style="left:0;right:0;top:1306px;text-align:center;font-size:52px">Call or WhatsApp</div>
 <div class="a c sub" style="left:0;right:0;top:1410px;display:flex;justify-content:center;align-items:center;gap:20px;font-size:54px"><svg width=62 height=62 viewBox="0 0 24 24" fill=none stroke="#f3bd55" stroke-width=2.2><rect x=2.500 y=2.500 width=19 height=19 rx=5.500 /><circle cx=12 cy=12 r=4.400 /><circle cx=17.400 cy=6.600 r=.8 fill="#f3bd55"/></svg>aaradhyamarketinghub5</div>`;
 const C=[...document.querySelectorAll('.c')];
-const P={x:290,y:640,w:500,h:889};
+const P={x:326,y:600,w:428,h:761};
 window.seek=async t=>{const n=Math.round(t*30);
  // iris: lens close/open
  let ir='';if(t>2.55&&t<3){const r=mix(1300,0,io((t-2.55)/.42));ir=`radial-gradient(circle at 50% 50%,transparent ${r}px,#02050f ${r+4}px)`}else if(t>=3&&t<3.5){const r=mix(0,1300,io((t-3)/.5));ir=`radial-gradient(circle at 50% 50%,transparent ${r}px,#d9a441 ${r+2}px,#d9a441 ${r+16}px,#02050f ${r+18}px)`}$('iris').style.background=ir;
@@ -71,12 +72,13 @@ window.seek=async t=>{const n=Math.round(t*30);
  const si=eo((t-17.1)/.45),so=ei((t-18.7)/.3);$('strip').style.display=t>17&&t<19.05?'':'none';$('strip').style.transform=`translateY(${(1-si)*600+so*700}px)`;
  document.querySelectorAll('.cl').forEach((e,i)=>{const u=bk((t-17.25-i*.13)/.35);e.style.transform=`translateY(${(1-u)*-160}px) rotate(${(1-u)*(i%2?14:-14)}deg)`;e.style.opacity=cl((t-17.25-i*.13)/.08)});$('ph').style.left=mix(30,900,cl((t-17.6)/1.25))+'px';
  // drone
- const dt=t-19;$('drone').style.display=dt>0&&t<21.3?'':'none';if(dt>0){set($('drone'),`dr/${n%20}.png`);const u=eo(dt/1.0);const X=mix(1100,250,u)+Math.sin(t*2.3)*14,Y=mix(120,230,u)+Math.sin(t*3.1)*16;$('drone').style.transform=`translate(${X}px,${Y}px) rotate(${(1-u)*-22+Math.sin(t*2)*2}deg) scale(1.05)`}
+ const dt=t-19;$('drone').style.display=dt>0&&t<21.3?'':'none';if(dt>0){set($('drone'),`dr/${n%20}.png`);const u=eo(dt/1.0);const X=mix(1100,250,u)+Math.sin(t*2.3)*14,Y=mix(60,170,u)+Math.sin(t*3.1)*16;$('drone').style.transform=`translate(${X}px,${Y}px) rotate(${(1-u)*-22+Math.sin(t*2)*2}deg) scale(1.05)`}
  // text
  for(const o of TX){const[i,e]=o.a;const on=t>=i&&t<e+.3;o.d.style.display=on?'':'none';if(!on)continue;o.w.forEach((w,j)=>{const u=i<0?1:eo((t-i-j*.09)/.45),v=ei((t-e-j*.03)/.22);w.style.transform=`translateY(${(1-u)*110-v*115}%)`});if(o.s){const u=eo((t-i-.3)/.4);o.s.style.opacity=u*(1-cl((t-e)/.15));o.s.style.transform=`translateY(${(1-u)*24}px)`}
   o.d.style.transform=i<0?`scale(${mix(1.07,1,eo(t/.6))})`:''}
  $('scrim').style.opacity=t<3?0:t<15?Math.max(...[[3.1,5.6],[6.2,8.6],[9.2,11.6],[12.4,14.8]].map(([p,q])=>cl((t-p)/.3)*(1-cl((t-q)/.25)))):0;
  const h=t>3.3&&t<15;$('hud').style.opacity=h?cl((t-3.3)/.3)*(1-cl((t-14.7)/.2)):0;$('dot').style.opacity=(t%1)<.6?1:.15;const s=Math.max(0,t-3);$('tc').textContent=`00:${String(s|0).padStart(2,'0')}:${String((s%1)*30|0).padStart(2,'0')}`;
+ $('pill').style.opacity=cl((t-3.6)/.15);$('pill').style.transform=`translateY(${(1-eo((t-3.6)/.45))*120}px)`;
  // cta wipe
  const cw2=io((t-20.8)/.45);$('cta').style.display=t>20.8?'':'none';const e=cw2*150;$('cta').style.clipPath=`polygon(${100-e}% 100%,${100-e+50}% 0,100% 0,100% 100%)`;if(cw2>=1)$('cta').style.clipPath='none';
  C.forEach((c,i)=>{const u=i==2?bk((t-21-i*.12)/.5):eo((t-21-i*.12)/.5);c.style.opacity=cl((t-21-i*.12)/.15);const pulse=i==2&&t>22?1+.025*Math.pow(Math.max(0,Math.sin((t-22)*Math.PI*2)),3):1;c.style.transform=`translateY(${(1-u)*70}px) scale(${pulse})`});
